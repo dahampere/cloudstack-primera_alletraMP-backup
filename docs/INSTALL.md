@@ -4,7 +4,9 @@
 
 **Requires:** [`cloudstack-primera_alletraMP-iscsi`](https://github.com/dahampere/cloudstack-primera_alletraMP-iscsi) already installed (KVM iSCSI overlay + Provider = Primera or AlletraMP). Guests to protect must already have disks on that primary.
 
-HPE Primera / 3PAR / Alletra Storage MP / Alletra 9000 over **WSAPI v1**. This is **not** NAS, not DR, not Veeam, and **not** Nimble Alletra 5k/6k.
+HPE Primera / 3PAR / Alletra Storage MP / Alletra 9000 over **WSAPI v1**. This is **not** NAS, not off-site DR, not Veeam, and **not** Nimble Alletra 5k/6k.
+
+The method is solid (array Virtual Copy, crash-consistent, restore in CloudStack). The copy still lives on **this array**. Array snapshot lock is not a second site. See **On-array vs off-site** below.
 
 Provider name **`alletramp`**. Offering external id **`alletra-virtual-copy`**. ACS allows **one** `BackupProvider` per zone.
 
@@ -35,8 +37,23 @@ On take, the plugin reconciles a **non-exported VV-set** (one per VM) from the i
 | Take / list / delete backup | NAS / libvirt dump to NFS |
 | In-place restore (VM **Stopped**, promote onto the same VVs) | Restore while Running |
 | Clone restore (new VVs; extra disk or create-instance-from-backup) | qemu-ga quiesce (`quiescevm` is NAS-only) |
-| ACS native schedule + retention of **array** generations | Off-array Veeam copy (roadmap Stage C) |
-| Mixed NFS+Alletra VM → take **fails** | Multi-provider in one zone |
+| ACS native schedule + retention of **array** generations | Off-array / cold-tier / immutable-tier copy (roadmap Stage C) |
+| Mixed NFS+Alletra VM → take **fails** | Multi-provider in one zone; array or site disaster recovery |
+
+### On-array vs off-site
+
+This plugin is a **backup method**, not a second storage system. Each CloudStack backup is a Virtual Copy generation on the same Alletra/Primera array as the VM disks.
+
+| Need | This plugin | Traditional backup (separate tier) |
+|---|---|---|
+| Bad guest write, bad patch, restore yesterday | Yes — promote or clone on the array | Unneeded if this restore works |
+| Ransomware that wipes the VM, not the array | Yes, stronger if snaps are locked on the array | Extra |
+| Array or site disaster | **No** — snaps die with the array | Yes — copy on other storage |
+| Snap CPG full | Can hurt **live** writes | Off-array repo does not share that CPG |
+
+Immutability on the array (snapshot lock / retention) only answers “can someone delete this snap while the array is still up?” Locked snaps on a dead array are still dead. Array HA (two controllers, RAID) is not a second copy.
+
+Until Stage C (off-array repository) exists, tell operators: **on-array protection, not off-site backup.** NAS was the opposite: off-array (TrueNAS) but a bad method for raw Alletra LUNs. This plugin fixed the method and stays on the array.
 
 ## 2. Array (already done if primary works)
 
@@ -213,6 +230,7 @@ Reinstall of `cloudstack-management` **wipes** the overlays. Switch the zone plu
 | In-place restore refused | VM not Stopped; or disk count changed since the point |
 | Clone restore created `ac*` VV, ACS volume missing | Persist failed; plugin deletes the clone VV; see management log |
 | Snap CPG full / guest write errors | Size snap CPG; retention not deleting generations; `maxbackups=0` |
+| “Backup” gone after array/site loss | Expected — generations are on this array; off-site copy is Stage C |
 | `ensure-iscsi-sessions` / logout | Wrong repo — that is the iSCSI overlay; never logout the array target |
 | Scripts / overlay gone after ACS upgrade | Reinstall deb + overlays |
 | `install-overlay.sh` cannot compile | JDK (`javac`/`jar`) on the management node, not only a JRE |

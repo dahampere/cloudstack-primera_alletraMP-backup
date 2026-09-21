@@ -11,6 +11,7 @@ This repo is a sidecar on Apache CloudStack **4.22.1.1**, not a CloudStack fork.
 - Do not export the per-VM VV-set. Export stays per-VV, per-host.
 - Crash-consistent CG is the bar. Do not wire `quiescevm` (ACS hardcodes that to NAS).
 - Stage C (Veeam off-array) reuses `AlletraVolumeSetClient`. It is not a second `BackupProvider`.
+- Do not document A as off-site or disaster backup. It is on-array operational recovery. Array snapshot lock is still bound to that array.
 
 Build with `make dist` and `make overlay-test`. Run `bash -n` on the shell scripts you touch.
 

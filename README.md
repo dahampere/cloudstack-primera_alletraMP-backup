@@ -8,6 +8,16 @@ This is **not** NAS (`virsh backup-begin` to NFS). It is **not** Nimble OS (Alle
 
 **Install:** [docs/INSTALL.md](docs/INSTALL.md) · **Build:** [docs/BUILD.md](docs/BUILD.md) · **Roadmap:** [docs/plan.md](docs/plan.md)
 
+## On-array method, not off-site backup
+
+The method is solid: crash-consistent Virtual Copy, seconds, restore in CloudStack (promote or clone).
+
+The generations stay on the **same array** as the VM disks (same controllers, same snap CPG, same site). That is operational recovery — bad guest write, bad patch, restore yesterday. It is not a traditional backup whose copy sits on a separate cold or immutable tier.
+
+Snapshot lock / retention on the array can make snaps harder to delete **while the array is still there**. If the array is gone (site, firmware, whole-array failure), locked snaps are gone with it. Array HA is not a second copy.
+
+Off-array copy (Veeam or any other repository) is [roadmap Stage C](docs/plan.md). Until then, treat this as on-array protection.
+
 Companion: https://github.com/dahampere/cloudstack-primera_alletraMP-iscsi
 
 ## What you get

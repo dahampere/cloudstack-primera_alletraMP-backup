@@ -2,6 +2,8 @@
 
 Apache CloudStack **4.22.1.1** `BackupProvider` **`alletramp`**: on-array HPE Primera / Alletra Storage MP Virtual Copy consistency-group snapshots.
 
+This is a solid backup **method** (crash-consistent Virtual Copy, restore in CloudStack). Generations stay on the **same array**. Array snapshot lock is not off-site backup. Separate-tier copy is roadmap Stage C.
+
 ## Artifacts
 
 | File | Install on |

@@ -22,12 +22,22 @@ Not in this plan: forking ACS 4.23 UHAPI/Veeam-KVM to swap the NBD data path (qc
 4. **Crash-consistent CG is the bar.** qemu-ga quiesce is out (ACS hardcodes it to `"nas"`).
 5. **Stage C uses A’s VV-set client.** Do not re-implement snap/reconcile for Veeam. C is extra: export-to-proxy, copy, unexport, delete copy-snaps.
 6. **C is not stock Veeam HPE “Backup from Storage Snapshots.”** That feature is VMware + VMFS + CBT. CloudStack Alletra is one RAW VV per disk. C is custom glue plus Veeam as the **repository**.
+7. **A is a backup method on the same array, not off-site backup.** Array snapshot lock / retention is not a disaster copy. C (or any separate cold/immutable tier) is what survives the array.
 
 ## Why A then C
 
-NAS dumps `/dev/mapper/3<wwn>` to NFS. A is the replacement: array CG snap, ACS UI unchanged.
+NAS dumps `/dev/mapper/3<wwn>` to NFS. That *was* a separate tier (TrueNAS) but a bad **method** for raw Alletra LUNs (full allocated dump). A is the honest ACS replacement: array CG snap, UI unchanged, seconds not hours.
 
-A is **on-array** (snap CPG, same failure domain, snap CPG exhaustion can fail guest writes). C is the **off-array** complement (Veeam retention, immutability, ransomware isolation). Together:
+A is a solid **operational recovery** method. The generations stay on the **same array** as the VM disks (same controllers, same snap CPG, same site). Array HA is not a second copy. Snapshot lock on the array only protects snaps **while that array is still there**; if the array is gone, locked snaps are gone with it.
+
+| Need | Stage A (this plugin) | Traditional / Stage C |
+|---|---|---|
+| Bad guest write, bad patch, restore yesterday | Yes — promote/clone on the array | Unneeded if A is healthy |
+| Ransomware that wipes the VM, not the array | Yes, stronger if snaps are locked | Extra |
+| Array or site disaster | **No** | Yes — cold/immutable *other* storage |
+| Snap CPG full | Can hurt **live** writes | Off-array repo does not share that CPG |
+
+C is the **off-array** complement (separate repository, retention, immutability that is not bound to this array). Together:
 
 ```
 ACS createBackup / schedule          Veeam backup job (later)
@@ -140,7 +150,7 @@ Throwaway two-disk Alletra VM, linked writes on both, VM **Running**. WSAPI via 
 
 # Stage C — Veeam off-array copy (later)
 
-Complements A. Does not replace A. A remains the ACS self-service on-array restore. C copies a generation off the array into a Veeam repository, then deletes the **temporary** array snaps used for the copy (A’s retained generations are a separate policy).
+Complements A. Does not replace A. A remains the ACS self-service on-array restore. C is the copy that survives the array: a generation is copied off into a Veeam (or other) repository on a separate cold or immutable tier, then the **temporary** array snaps used for the copy are deleted (A’s retained generations are a separate policy). Array-side snapshot lock is not a substitute for C.
 
 ## What C is not
 
