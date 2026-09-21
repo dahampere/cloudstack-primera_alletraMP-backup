@@ -1,0 +1,11 @@
+Package: cloudstack-plugin-backup-alletra
+Version: 4.22.1.1-1
+Section: admin
+Priority: optional
+Architecture: all
+Depends: cloudstack-management
+Maintainer: ACS Alletra backup plugin authors
+Description: CloudStack 4.22.1.1 BackupProvider alletramp (cloudstack-primera_alletraMP-backup)
+ HPE Alletra Storage MP / Primera Virtual Copy consistency-group snapshots.
+ Install on every management node (with the iscsi module), apply overlay/4.22.1.1,
+ then rolling-restart cloudstack-management. No KVM package.

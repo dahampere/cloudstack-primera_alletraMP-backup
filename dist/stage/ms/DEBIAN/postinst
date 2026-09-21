@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+echo "cloudstack-plugin-backup-alletra: rolling-restart cloudstack-management on each node (do not restart all at once)."
+echo "Also run overlay/4.22.1.1/install-overlay.sh (adds alletramp allow-list + VOLUME_INFO_GSON) or the zone setting will not save and Backups tab may be blank."
+exit 0

@@ -1,0 +1,35 @@
+# Copy to environment.local and fill in. environment.local is gitignored.
+# Scripts source this via scripts/load-env.sh — nothing below is compiled in.
+
+# --- HPE Alletra Storage MP / Primera / 3PAR (WSAPI v1, port 443)
+# Same API as ACS Provider = Primera / AlletraMP. Not Nimble OS (Alletra 5000/6000).
+ALLETRA_WSAPI_URL=https://REPLACE_ME/api/v1
+ALLETRA_USERNAME=
+ALLETRA_PASSWORD=
+ALLETRA_SKIP_TLS=true
+ALLETRA_CPG=
+ALLETRA_SNAP_CPG=
+
+# --- Phase 0 array proof (throwaway two-disk Alletra VM, VM Running)
+# VV names as they exist on the array (volume details external_name).
+PHASE0_VV1=
+PHASE0_VV2=
+PHASE0_VVSET=avs-phase0
+# Literal snapset name (addToSet). Member snaps use PATTERN <this>-@count@
+PHASE0_SNAPSET=as-phase0-1
+# Optional: guest mapper paths to confirm they do not change.
+# PHASE0_MAPPER1=/dev/mapper/3<wwn>
+# PHASE0_MAPPER2=/dev/mapper/3<wwn>
+
+# --- Apache CloudStack management API (Phase 2+)
+# Public VIP / load-balancer URL. Do not point scripts at individual MS nodes.
+ACS_URL=https://REPLACE_ME
+ACS_API_PATH=/client/api
+ACS_VERIFY_TLS=true
+ACS_API_KEY=
+ACS_SECRET_KEY=
+ACS_ZONE_ID=
+# Throwaway Alletra KVM instance uuid (Phase 2: prefer one-disk)
+ACS_VM_ID=
+# Filled after importBackupOffering
+# ACS_BACKUP_OFFERING_ID=

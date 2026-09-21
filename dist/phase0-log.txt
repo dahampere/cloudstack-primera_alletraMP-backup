@@ -1,0 +1,124 @@
+=== WSAPI /system (connectivity) ===
+>> GET /system
+{"id":184759,"name":"ONEL-MP10100","systemVersion":"10.5.60.36","IPv4Addr":"172.30.1.99","model":"HPE Alletra Storage MP","serialNumber":"CZ2D2D0BTH","totalNodes":2,"masterNode":0,"onlineNodes":[0,1],"clusterNodes":[0,1],"chunkletSizeMiB":1024,"totalCapacityMiB":16345613.0,"allocatedCapacityMiB":829540.0,"freeCapacityMiB":15516073.0,"failedCapacityMiB":0.0,"readOnlyParameters":{"maxVolumeSizeMiB":67108864,"maxReduceVolumeSizeMiB":67108864},"contact":"Senal Welaratne, 0491683019, senal@onel.com.au","timeZone":"Australia/Melbourne","licenseInfo":{"issueTimeSec":1741349773,"issueTime8601":"2025-03-07T23:16:13+11:00","diskCount":0,"WWNBASE":184759,"licenses":[{"name":"Owned"},{"name":"SED Encryption"},{"name":"Software and Support SaaS","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Virtual Copy","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Autonomic Rebalance","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Cluster Extension","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Dynamic Optimization","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Management Plug-In for VMware vCenter","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Online Import","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Peer Motion","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Peer Persistence","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Priority Optimization","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Remote Copy","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"RMC Application Suite","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Smart SAN","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"System Reporter","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Thin Conversion","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Thin Persistence","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Virtual Domains","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"Virtual Lock","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"},{"name":"VSS Provider for Microsoft Windows","expiryTimeSec":1839888000,"expiryTime8601":"2028-04-21T10:00:00+10:00"}],"licenseState":{"virtualCopy":true,"remoteCopy":true,"thinProvisioing":true,"thinProvisioning":true,"domains":true,"dynamicOptimization":true,"virtualLock":true,"thinPersistence":true,"thinConversion":true,"adaptiveOptimization":true,"peerVirtualization":true,"qos":true,"systemReporter":true,"darEncryption":false,"fileServices":true,"storageFederation":true,"onlineImport":true,"rmcApplicationSuite":true,"smartSAN":true,"sedEncryption":true}},"parameters":{"rawSpaceAlertSSD":0,"remoteSyslog":false,"remoteSyslogHost":"0.0.0.0","remoteSyslogSecurityHost":"0.0.0.0","sparingAlgorithm":"Default","eventLogsize":5242880,"eventLogNum":10,"VVRetentionTimeMax":1209600,"upgradeNote":"","autoExportAfterReboot":true,"thermalShutdown":true,"sessionTimeout":3600,"overProvRatioLimit":0.0,"overProvRatioWarning":0.0,"disableChunkletInitUNMAP":false,"remoteCopyHostThrottling":false,"autoAdmitTune":true,"singleLunHost":false,"allowDomainUsersAffectNoDomain":2,"dsccReadOnly":false}}
+
+=== current VVs ===
+>> GET /volumes/vol-26-16-33-1026
+{"id":585,"name":"vol-26-16-33-1026","shortName":"vol-26-16-33-1026","deduplicationState":1,"compressionState":6,"provisioningType":6,"copyType":1,"baseId":585,"readOnly":false,"state":1,"failedStates":[],"degradedStates":[],"additionalStates":[],"totalReservedMiB":1050,"totalUsedMiB":153,"sizeMiB":16384,"hostWriteMiB":3367,"wwn":"60002AC000000000000002490002D1B7","nguid":"60002AC0000000020002AC490002D1B7","creationTimeSec":1787988497,"creationTime8601":"2026-08-29T17:28:17+10:00","usrSpcAllocWarningPct":0,"usrSpcAllocLimitPct":0,"policies":{"staleSS":true,"oneHost":false,"zeroDetect":false,"system":false,"caching":true,"rware":false},"uuid":"111dcc16-3064-445a-92c7-591389b88340","sharedParentId":520,"udid":585,"comment":"CSInfo [Account=PrjAcct-ONEL-LAB-16; Domain=onel.com.au; DomainUUID=onel.com.au; Account=PrjAcct-ONEL-LAB-16; AccountUUID=9c64847f-93a0-4bcc-b5dc-600b64d9bb3f; ObjectEndUserName=ROOT-250; ObjectUUID=933a9a52-21dc-4061-8253-6dd024b5d502]","userCPG":"SSD_r6","capacityEfficiency":{"compaction":340282346638528859811704183484516925440.0,"deduplication":21.95,"compression":2.14},"rcopyStatus":1,"links":[{"href":"https://172.30.1.99/api/v1/volumes/vol-26-16-33-1026","rel":"self"},{"href":"https://172.30.1.99/api/v1/volumespacedistribution/vol-26-16-33-1026","rel":"volumeSpaceDistribution"}]}
+
+>> GET /volumes/vol-26-16-33-1029
+{"id":587,"name":"vol-26-16-33-1029","shortName":"vol-26-16-33-1029","deduplicationState":1,"compressionState":6,"provisioningType":6,"copyType":1,"baseId":587,"readOnly":false,"state":1,"failedStates":[],"degradedStates":[],"additionalStates":[],"totalReservedMiB":525,"totalUsedMiB":0,"sizeMiB":16384,"hostWriteMiB":0,"wwn":"60002AC0000000000000024B0002D1B7","nguid":"60002AC0000000020002AC4B0002D1B7","creationTimeSec":1787988502,"creationTime8601":"2026-08-29T17:28:22+10:00","usrSpcAllocWarningPct":0,"usrSpcAllocLimitPct":0,"policies":{"staleSS":true,"oneHost":false,"zeroDetect":false,"system":false,"caching":true,"rware":false},"uuid":"088f2031-82da-49e9-9454-56e13b634366","sharedParentId":520,"udid":587,"comment":"CSInfo [Account=PrjAcct-ONEL-LAB-16; Domain=onel.com.au; DomainUUID=onel.com.au; Account=PrjAcct-ONEL-LAB-16; AccountUUID=9c64847f-93a0-4bcc-b5dc-600b64d9bb3f; ObjectEndUserName=DATA-250; ObjectUUID=3cc5679b-dcb9-4094-a1da-0db48ad31899]","userCPG":"SSD_r6","capacityEfficiency":{"compaction":340282346638528859811704183484516925440.0,"deduplication":0.00},"rcopyStatus":1,"links":[{"href":"https://172.30.1.99/api/v1/volumes/vol-26-16-33-1029","rel":"self"},{"href":"https://172.30.1.99/api/v1/volumespacedistribution/vol-26-16-33-1029","rel":"volumeSpaceDistribution"}]}
+
+=== vvset avs-phase0 (404 is ok before step 1) ===
+>> GET /volumesets/avs-phase0
+{"code":102,"desc":"Set does not exist"}
+=== 1. Create vvset; add both VVs; do not export the set ===
+>> POST /volumesets {"name":"avs-phase0","setmembers":[],"comment":"ACS phase0 throwaway"}
+
+>> PUT /volumesets/avs-phase0 {"action":1,"setmembers":["vol-26-16-33-1026"]}
+
+>> PUT /volumesets/avs-phase0 {"action":1,"setmembers":["vol-26-16-33-1029"]}
+
+>> GET /volumesets/avs-phase0
+{"id":7,"uuid":"dcec3402-949b-4b94-9b00-2e76bdff8909","name":"avs-phase0","shortName":"avs-phase0","comment":"ACS phase0 throwaway","setmembers":["vol-26-16-33-1026","vol-26-16-33-1029"],"count":2,"vvolStorageContainerEnabled":false,"qosEnabled":false,"appType":"other","businessImportance":2}
+
+=== 2. Confirm per-host VLUNs and mapper paths unchanged (operator) ===
+>> GET /vluns?query=%22volumeName%20EQ%20vol-26-16-33-1026%22
+{"total":5,"members":[{"lun":5,"volumeName":"vol-26-16-33-1026","hostname":"cs-node-1","remoteName":"iqn.2026-08.local.onel:cs-node-1","portPos":{"node":0,"slot":4,"cardPort":1},"type":3,"volumeWWN":"60002AC000000000000002490002D1B7","multipathing":1,"failedPathPol":1,"failedPathInterval":0,"active":true,"serial":"219648922486397"},{"lun":5,"volumeName":"vol-26-16-33-1026","hostname":"cs-node-1","remoteName":"iqn.2026-08.local.onel:cs-node-1","portPos":{"node":0,"slot":4,"cardPort":2},"type":3,"volumeWWN":"60002AC000000000000002490002D1B7","multipathing":1,"failedPathPol":1,"failedPathInterval":0,"active":true,"serial":"219648922486399"},{"lun":5,"volumeName":"vol-26-16-33-1026","hostname":"cs-node-1","remoteName":"iqn.2026-08.local.onel:cs-node-1","portPos":{"node":1,"slot":4,"cardPort":1},"type":3,"volumeWWN":"60002AC000000000000002490002D1B7","multipathing":1,"failedPathPol":1,"failedPathInterval":0,"active":true,"serial":"219648922486401"},{"lun":5,"volumeName":"vol-26-16-33-1026","hostname":"cs-node-1","remoteName":"iqn.2026-08.local.onel:cs-node-1","portPos":{"node":1,"slot":4,"cardPort":2},"type":3,"volumeWWN":"60002AC000000000000002490002D1B7","multipathing":1,"failedPathPol":1,"failedPathInterval":0,"active":true,"serial":"219648922486403"},{"lun":5,"volumeName":"vol-26-16-33-1026","hostname":"cs-node-1","type":3,"volumeWWN":"60002AC000000000000002490002D1B7","multipathing":1,"failedPathPol":1,"failedPathInterval":0,"active":false,"serial":"219648922486396"}]}
+>> GET /vluns?query=%22volumeName%20EQ%20vol-26-16-33-1029%22
+{"total":5,"members":[{"lun":7,"volumeName":"vol-26-16-33-1029","hostname":"cs-node-1","remoteName":"iqn.2026-08.local.onel:cs-node-1","portPos":{"node":0,"slot":4,"cardPort":1},"type":3,"volumeWWN":"60002AC0000000000000024B0002D1B7","multipathing":1,"failedPathPol":1,"failedPathInterval":0,"active":true,"serial":"219648922486406"},{"lun":7,"volumeName":"vol-26-16-33-1029","hostname":"cs-node-1","remoteName":"iqn.2026-08.local.onel:cs-node-1","portPos":{"node":0,"slot":4,"cardPort":2},"type":3,"volumeWWN":"60002AC0000000000000024B0002D1B7","multipathing":1,"failedPathPol":1,"failedPathInterval":0,"active":true,"serial":"219648922486408"},{"lun":7,"volumeName":"vol-26-16-33-1029","hostname":"cs-node-1","remoteName":"iqn.2026-08.local.onel:cs-node-1","portPos":{"node":1,"slot":4,"cardPort":1},"type":3,"volumeWWN":"60002AC0000000000000024B0002D1B7","multipathing":1,"failedPathPol":1,"failedPathInterval":0,"active":true,"serial":"219648922486410"},{"lun":7,"volumeName":"vol-26-16-33-1029","hostname":"cs-node-1","remoteName":"iqn.2026-08.local.onel:cs-node-1","portPos":{"node":1,"slot":4,"cardPort":2},"type":3,"volumeWWN":"60002AC0000000000000024B0002D1B7","multipathing":1,"failedPathPol":1,"failedPathInterval":0,"active":true,"serial":"219648922486412"},{"lun":7,"volumeName":"vol-26-16-33-1029","hostname":"cs-node-1","type":3,"volumeWWN":"60002AC0000000000000024B0002D1B7","multipathing":1,"failedPathPol":1,"failedPathInterval":0,"active":false,"serial":"219648922486405"}]}
+=== 3. Add/remove a member while I/O runs ===
+>> PUT /volumesets/avs-phase0 {"action":2,"setmembers":["vol-26-16-33-1029"]}
+
+>> GET /volumesets/avs-phase0
+{"id":7,"uuid":"dcec3402-949b-4b94-9b00-2e76bdff8909","name":"avs-phase0","shortName":"avs-phase0","comment":"ACS phase0 throwaway","setmembers":["vol-26-16-33-1026"],"count":1,"vvolStorageContainerEnabled":false,"qosEnabled":false,"appType":"other","businessImportance":2}
+
+>> PUT /volumesets/avs-phase0 {"action":1,"setmembers":["vol-26-16-33-1029"]}
+
+>> GET /volumesets/avs-phase0
+{"id":7,"uuid":"dcec3402-949b-4b94-9b00-2e76bdff8909","name":"avs-phase0","shortName":"avs-phase0","comment":"ACS phase0 throwaway","setmembers":["vol-26-16-33-1026","vol-26-16-33-1029"],"count":2,"vvolStorageContainerEnabled":false,"qosEnabled":false,"appType":"other","businessImportance":2}
+
+=== 4. Sequential per-VV snap then restore — show the app CAN be torn ===
+>> POST /volumes/vol-26-16-33-1026 {"action":"createSnapshot","parameters":{"name":"p0seq1"}}
+{"links":[{"href":"https://172.30.1.99/api/v1/volumes/vol-26-16-33-1026","rel":"self"}]}
+
+>> POST /volumes/vol-26-16-33-1029 {"action":"createSnapshot","parameters":{"name":"p0seq2"}}
+{"links":[{"href":"https://172.30.1.99/api/v1/volumes/vol-26-16-33-1029","rel":"self"}]}
+
+=== 5. VV-set createSnapshot then revert both — crash-consistent bar ===
+>> POST /volumesets/avs-phase0 {"action":"createSnapshot","parameters":{"name":"as-phase0-1"}}
+{"code":137,"desc":"Invalid volume pattern specified"}
+>> GET /volumesets/as-phase0-1
+{"code":102,"desc":"Set does not exist"}
+=== 6. Fake sequential partial failure — leftover snap deleted; no half backup ===
+>> POST /volumesets/avs-phase0 {"action":"createSnapshot","parameters":{"name":"as-phase0-1-fail"}}
+{"code":137,"desc":"Invalid volume pattern specified"}
+>> GET /volumesets/as-phase0-1-fail
+{"code":102,"desc":"Set does not exist"}
+=== 7. Revert disk 1, fail disk 2 — do not start the VM ===
+=== 8. Promote with VLUNs still mapped and VM Stopped ===
+>> DELETE /volumes/p0seq1
+
+>> DELETE /volumes/p0seq2
+
+=== 5. VV-set createSnapshot then revert both — crash-consistent bar ===
+>> POST /volumesets/avs-phase0 {"action":"createSnapshot","parameters":{"name":"as-phase0-1-@count@","addToSet":"as-phase0-1"}}
+{"links":[{"href":"https://172.30.1.99/api/v1/volumesets/avs-phase0","rel":"self"},{"href":"https://172.30.1.99/api/v1/volumesets/as-phase0-1","rel":"vvsetContainingSnapshots"}]}
+
+>> GET /volumesets/as-phase0-1
+{"id":8,"uuid":"681367cf-56d6-4b98-90e7-461a760b680e","name":"as-phase0-1","shortName":"as-phase0-1","setmembers":["as-phase0-1-0","as-phase0-1-1"],"count":2,"vvolStorageContainerEnabled":false,"qosEnabled":false,"appType":"other","businessImportance":2}
+
+>> GET /volumes/as-phase0-1-0
+{"id":594,"name":"as-phase0-1-0","shortName":"as-phase0-1-0","deduplicationState":1,"compressionState":6,"provisioningType":3,"copyType":3,"copyOf":"vol-26-16-33-1026","baseId":585,"readOnly":false,"state":1,"failedStates":[],"degradedStates":[],"additionalStates":[],"totalUsedMiB":0,"sizeMiB":16384,"hostWriteMiB":0,"parentId":585,"wwn":"60002AC000000000000002520002D1B7","nguid":"60002AC0000000020002AC520002D1B7","creationTimeSec":1788161023,"creationTime8601":"2026-08-31T17:23:43+10:00","usrSpcAllocWarningPct":0,"usrSpcAllocLimitPct":0,"policies":{"staleSS":true,"oneHost":false,"zeroDetect":false,"system":false,"caching":true,"rware":false},"uuid":"edc6afe2-082f-4cf6-8b0e-a1b572bda99b","udid":594,"userCPG":"SSD_r6","rcopyStatus":1,"links":[{"href":"https://172.30.1.99/api/v1/volumes/as-phase0-1-0","rel":"self"},{"href":"https://172.30.1.99/api/v1/volumespacedistribution/as-phase0-1-0","rel":"volumeSpaceDistribution"}]}
+
+>> GET /volumes/as-phase0-1-1
+{"id":595,"name":"as-phase0-1-1","shortName":"as-phase0-1-1","deduplicationState":1,"compressionState":6,"provisioningType":3,"copyType":3,"copyOf":"vol-26-16-33-1029","baseId":587,"readOnly":false,"state":1,"failedStates":[],"degradedStates":[],"additionalStates":[],"totalUsedMiB":0,"sizeMiB":16384,"hostWriteMiB":0,"parentId":587,"wwn":"60002AC000000000000002530002D1B7","nguid":"60002AC0000000020002AC530002D1B7","creationTimeSec":1788161023,"creationTime8601":"2026-08-31T17:23:43+10:00","usrSpcAllocWarningPct":0,"usrSpcAllocLimitPct":0,"policies":{"staleSS":true,"oneHost":false,"zeroDetect":false,"system":false,"caching":true,"rware":false},"uuid":"dc538c2c-1a3c-4cfb-9999-2b12d232d824","udid":595,"userCPG":"SSD_r6","rcopyStatus":1,"links":[{"href":"https://172.30.1.99/api/v1/volumes/as-phase0-1-1","rel":"self"},{"href":"https://172.30.1.99/api/v1/volumespacedistribution/as-phase0-1-1","rel":"volumeSpaceDistribution"}]}
+
+=== 6. Fake sequential partial failure — leftover snap deleted; no half backup ===
+>> POST /volumesets/avs-phase0 {"action":"createSnapshot","parameters":{"name":"as-phase0-1-fail-@count@","addToSet":"as-phase0-1-fail"}}
+{"links":[{"href":"https://172.30.1.99/api/v1/volumesets/avs-phase0","rel":"self"},{"href":"https://172.30.1.99/api/v1/volumesets/as-phase0-1-fail","rel":"vvsetContainingSnapshots"}]}
+
+>> GET /volumesets/as-phase0-1-fail
+{"id":9,"uuid":"4bf4f6eb-f2dc-410c-aa06-9cb4f4fe774f","name":"as-phase0-1-fail","shortName":"as-phase0-1-fail","setmembers":["as-phase0-1-fail-0","as-phase0-1-fail-1"],"count":2,"vvolStorageContainerEnabled":false,"qosEnabled":false,"appType":"other","businessImportance":2}
+
+=== 7. Revert disk 1, fail disk 2 — do not start the VM ===
+=== 7. Revert disk 1, fail disk 2 — do not start the VM ===
+=== 8. Promote with VLUNs still mapped and VM Stopped ===
+>> DELETE /volumes/as-phase0-1-fail-0
+{"code":34,"desc":"resource in use"}
+>> DELETE /volumes/as-phase0-1-fail-1
+{"code":34,"desc":"resource in use"}
+>> DELETE /volumesets/as-phase0-1-fail
+
+=== 8. Promote with VLUNs still mapped and VM Stopped ===
+>> GET /vluns?query=%22volumeName%20EQ%20vol-26-16-33-1026%22
+{"total":0,"members":[]}
+promote as-phase0-1-0 (action 4, online, priority 2)
+>> PUT /volumes/as-phase0-1-0 {"action":4,"online":true,"priority":2}
+{"taskid":19279,"links":[{"href":"https://172.30.1.99/api/v1/volumes/as-phase0-1-0","rel":"self"}]}
+
+promote as-phase0-1-1 (action 4, online, priority 2)
+>> PUT /volumes/as-phase0-1-1 {"action":4,"online":true,"priority":2}
+{"taskid":19280,"links":[{"href":"https://172.30.1.99/api/v1/volumes/as-phase0-1-1","rel":"self"}]}
+
+>> GET /volumes/vol-26-16-33-1026
+{"id":585,"name":"vol-26-16-33-1026","shortName":"vol-26-16-33-1026","deduplicationState":1,"compressionState":6,"provisioningType":6,"copyType":1,"baseId":585,"readOnly":false,"state":1,"failedStates":[],"degradedStates":[],"additionalStates":[12],"totalReservedMiB":1050,"totalUsedMiB":0,"sizeMiB":16384,"hostWriteMiB":0,"roChildId":602,"rwChildId":598,"wwn":"60002AC000000000000002490002D1B7","nguid":"60002AC0000000020002AC490002D1B7","creationTimeSec":1787988497,"creationTime8601":"2026-08-29T17:28:17+10:00","usrSpcAllocWarningPct":0,"usrSpcAllocLimitPct":0,"policies":{"staleSS":true,"oneHost":false,"zeroDetect":false,"system":false,"caching":true,"rware":false},"uuid":"111dcc16-3064-445a-92c7-591389b88340","udid":585,"comment":"CSInfo [Account=PrjAcct-ONEL-LAB-16; Domain=onel.com.au; DomainUUID=onel.com.au; Account=PrjAcct-ONEL-LAB-16; AccountUUID=9c64847f-93a0-4bcc-b5dc-600b64d9bb3f; ObjectEndUserName=ROOT-250; ObjectUUID=933a9a52-21dc-4061-8253-6dd024b5d502]","userCPG":"SSD_r6","capacityEfficiency":{"compaction":1.00,"deduplication":1.00},"rcopyStatus":1,"links":[{"href":"https://172.30.1.99/api/v1/volumes/vol-26-16-33-1026","rel":"self"},{"href":"https://172.30.1.99/api/v1/volumespacedistribution/vol-26-16-33-1026","rel":"volumeSpaceDistribution"}]}
+
+>> GET /volumes/vol-26-16-33-1029
+{"id":587,"name":"vol-26-16-33-1029","shortName":"vol-26-16-33-1029","deduplicationState":1,"compressionState":6,"provisioningType":6,"copyType":1,"baseId":587,"readOnly":false,"state":1,"failedStates":[],"degradedStates":[],"additionalStates":[12],"totalReservedMiB":525,"totalUsedMiB":0,"sizeMiB":16384,"hostWriteMiB":0,"roChildId":606,"rwChildId":599,"wwn":"60002AC0000000000000024B0002D1B7","nguid":"60002AC0000000020002AC4B0002D1B7","creationTimeSec":1787988502,"creationTime8601":"2026-08-29T17:28:22+10:00","usrSpcAllocWarningPct":0,"usrSpcAllocLimitPct":0,"policies":{"staleSS":true,"oneHost":false,"zeroDetect":false,"system":false,"caching":true,"rware":false},"uuid":"088f2031-82da-49e9-9454-56e13b634366","udid":587,"comment":"CSInfo [Account=PrjAcct-ONEL-LAB-16; Domain=onel.com.au; DomainUUID=onel.com.au; Account=PrjAcct-ONEL-LAB-16; AccountUUID=9c64847f-93a0-4bcc-b5dc-600b64d9bb3f; ObjectEndUserName=DATA-250; ObjectUUID=3cc5679b-dcb9-4094-a1da-0db48ad31899]","userCPG":"SSD_r6","capacityEfficiency":{"compaction":1.00,"deduplication":1.00},"rcopyStatus":1,"links":[{"href":"https://172.30.1.99/api/v1/volumes/vol-26-16-33-1029","rel":"self"},{"href":"https://172.30.1.99/api/v1/volumespacedistribution/vol-26-16-33-1029","rel":"volumeSpaceDistribution"}]}
+
+>> GET /vluns?query=%22volumeName%20EQ%20vol-26-16-33-1026%22
+{"total":0,"members":[]}
+>> GET /vluns?query=%22volumeName%20EQ%20vol-26-16-33-1029%22
+{"total":0,"members":[]}
+=== Wait for promote tasks (do not start the VM until DONE) ===
+--- GET /tasks/19279 (1) ---
+{"id":19279,"type":37,"name":"vol-26-16-33-1026","status":1,"startTime":"2026-08-31 17:29:19 AEST","finishTime":"2026-08-31 17:29:20 AEST","priority":2,"user":"n/a"}
+--- GET /tasks/19280 (1) ---
+{"id":19280,"type":37,"name":"vol-26-16-33-1029","status":1,"startTime":"2026-08-31 17:29:20 AEST","finishTime":"2026-08-31 17:29:21 AEST","priority":2,"user":"n/a"}
+>> GET /volumes/vol-26-16-33-1026
+{"id":585,"name":"vol-26-16-33-1026","shortName":"vol-26-16-33-1026","deduplicationState":1,"compressionState":6,"provisioningType":6,"copyType":1,"baseId":585,"readOnly":false,"state":1,"failedStates":[],"degradedStates":[],"additionalStates":[],"totalReservedMiB":1050,"totalUsedMiB":154,"sizeMiB":16384,"hostWriteMiB":3372,"roChildId":602,"rwChildId":598,"wwn":"60002AC000000000000002490002D1B7","nguid":"60002AC0000000020002AC490002D1B7","creationTimeSec":1787988497,"creationTime8601":"2026-08-29T17:28:17+10:00","usrSpcAllocWarningPct":0,"usrSpcAllocLimitPct":0,"policies":{"staleSS":true,"oneHost":false,"zeroDetect":false,"system":false,"caching":true,"rware":false},"uuid":"111dcc16-3064-445a-92c7-591389b88340","sharedParentId":520,"udid":585,"comment":"CSInfo [Account=PrjAcct-ONEL-LAB-16; Domain=onel.com.au; DomainUUID=onel.com.au; Account=PrjAcct-ONEL-LAB-16; AccountUUID=9c64847f-93a0-4bcc-b5dc-600b64d9bb3f; ObjectEndUserName=ROOT-250; ObjectUUID=933a9a52-21dc-4061-8253-6dd024b5d502]","userCPG":"SSD_r6","capacityEfficiency":{"compaction":340282346638528859811704183484516925440.0,"deduplication":21.69,"compression":2.16},"rcopyStatus":1,"links":[{"href":"https://172.30.1.99/api/v1/volumes/vol-26-16-33-1026","rel":"self"},{"href":"https://172.30.1.99/api/v1/volumespacedistribution/vol-26-16-33-1026","rel":"volumeSpaceDistribution"}]}
+
+>> GET /volumes/vol-26-16-33-1029
+{"id":587,"name":"vol-26-16-33-1029","shortName":"vol-26-16-33-1029","deduplicationState":1,"compressionState":6,"provisioningType":6,"copyType":1,"baseId":587,"readOnly":false,"state":1,"failedStates":[],"degradedStates":[],"additionalStates":[],"totalReservedMiB":525,"totalUsedMiB":0,"sizeMiB":16384,"hostWriteMiB":0,"roChildId":606,"rwChildId":599,"wwn":"60002AC0000000000000024B0002D1B7","nguid":"60002AC0000000020002AC4B0002D1B7","creationTimeSec":1787988502,"creationTime8601":"2026-08-29T17:28:22+10:00","usrSpcAllocWarningPct":0,"usrSpcAllocLimitPct":0,"policies":{"staleSS":true,"oneHost":false,"zeroDetect":false,"system":false,"caching":true,"rware":false},"uuid":"088f2031-82da-49e9-9454-56e13b634366","sharedParentId":520,"udid":587,"comment":"CSInfo [Account=PrjAcct-ONEL-LAB-16; Domain=onel.com.au; DomainUUID=onel.com.au; Account=PrjAcct-ONEL-LAB-16; AccountUUID=9c64847f-93a0-4bcc-b5dc-600b64d9bb3f; ObjectEndUserName=DATA-250; ObjectUUID=3cc5679b-dcb9-4094-a1da-0db48ad31899]","userCPG":"SSD_r6","capacityEfficiency":{"compaction":340282346638528859811704183484516925440.0,"deduplication":340282346638528859811704183484516925440.0},"rcopyStatus":1,"links":[{"href":"https://172.30.1.99/api/v1/volumes/vol-26-16-33-1029","rel":"self"},{"href":"https://172.30.1.99/api/v1/volumespacedistribution/vol-26-16-33-1029","rel":"volumeSpaceDistribution"}]}
+
