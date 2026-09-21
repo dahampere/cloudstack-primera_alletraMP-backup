@@ -21,15 +21,26 @@ PHASE0_SNAPSET=as-phase0-1
 # PHASE0_MAPPER1=/dev/mapper/3<wwn>
 # PHASE0_MAPPER2=/dev/mapper/3<wwn>
 
-# --- Apache CloudStack management API (Phase 2+)
-# Public VIP / load-balancer URL. Do not point scripts at individual MS nodes.
+# --- Apache CloudStack management API
+# Public VIP / load-balancer URL. Do not point scripts at individual management nodes.
 ACS_URL=https://REPLACE_ME
 ACS_API_PATH=/client/api
 ACS_VERIFY_TLS=true
 ACS_API_KEY=
 ACS_SECRET_KEY=
 ACS_ZONE_ID=
-# Throwaway Alletra KVM instance uuid (Phase 2: prefer one-disk)
+# Throwaway Alletra KVM instance uuid (first take: prefer one-disk)
 ACS_VM_ID=
-# Filled after importBackupOffering
+# Filled after importBackupOffering (the offering uuid, not the job id)
 # ACS_BACKUP_OFFERING_ID=
+
+# --- Schedule helper (scripts/phase6-acs.sh). Ad-hoc GUI takes are not pruned.
+# ACS_BACKUP_TZ=UTC
+# ACS_BACKUP_MAX=2
+# ACS_BACKUP_MINUTE=00
+
+# --- Clone restore helper (scripts/phase7-acs.sh)
+# ACS_PROJECT_ID=
+# ACS_CLONE_VOLUME_ID=          # DATADISK uuid to restore as an extra disk
+# ACS_SERVICE_OFFERING_ID=      # create-vm only
+# ACS_TEMPLATE_ID=              # create-vm only

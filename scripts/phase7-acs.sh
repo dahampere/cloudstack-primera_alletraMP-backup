@@ -14,12 +14,18 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 # shellcheck disable=SC1091
 . "${ROOT}/scripts/load-env.sh"
 ACS="${ROOT}/scripts/acs-api.sh"
-WS="${ROOT}/scripts/alletra-wsapi.sh"
 
 : "${ACS_VM_ID:?set ACS_VM_ID}"
-PROJ="${ACS_PROJECT_ID:-e9c03a3b-fadc-4a7c-8953-42e233c6dca5}"
-# DATADISK of throwaway test-vm (prefer this over ROOT; ROOT offering may be compute-only)
-DEFAULT_VOLUME="${ACS_CLONE_VOLUME_ID:-3cc5679b-dcb9-4094-a1da-0db48ad31899}"
+# Optional project scope for list/restore. Empty = account default (no projectid).
+PROJ="${ACS_PROJECT_ID:-}"
+# DATADISK uuid of the throwaway VM (prefer DATADISK over ROOT).
+DEFAULT_VOLUME="${ACS_CLONE_VOLUME_ID:-}"
+
+acs_project_args() {
+    if [[ -n "$PROJ" ]]; then
+        echo "projectid=${PROJ}"
+    fi
+}
 
 wait_job() {
     local jobid=$1
@@ -44,7 +50,7 @@ wait_job() {
 }
 
 latest_backup() {
-    "$ACS" listBackups virtualmachineid="${ACS_VM_ID}" projectid="${PROJ}" listall=true | python3 -c '
+    "$ACS" listBackups virtualmachineid="${ACS_VM_ID}" $(acs_project_args) listall=true | python3 -c '
 import json,sys
 d=json.load(sys.stdin)
 bs=(d.get("listbackupsresponse") or {}).get("backup") or []
@@ -59,19 +65,19 @@ cmd=${1:-list}
 
 case "$cmd" in
     list)
-        echo "=== backups (project) ==="
-        "$ACS" listBackups virtualmachineid="${ACS_VM_ID}" projectid="${PROJ}" listall=true
+        echo "=== backups ==="
+        "$ACS" listBackups virtualmachineid="${ACS_VM_ID}" $(acs_project_args) listall=true
         echo "=== volumes ==="
-        "$ACS" listVolumes virtualmachineid="${ACS_VM_ID}" projectid="${PROJ}" listall=true
-        echo "=== array vvset avsb9f3e805c5a7 ==="
-        "$WS" GET '/volumesets/avsb9f3e805c5a7'
+        "$ACS" listVolumes virtualmachineid="${ACS_VM_ID}" $(acs_project_args) listall=true
+        echo "Array names: ./scripts/trace-vm.sh"
         ;;
     restore-volume)
         bid=${2:-$(latest_backup)}
         vol=${3:-$DEFAULT_VOLUME}
+        : "${vol:?set ACS_CLONE_VOLUME_ID or pass a DATADISK volume uuid}"
         target=${4:-$ACS_VM_ID}
         echo "restoreVolumeFromBackupAndAttachToVM backup=${bid} volume=${vol} vm=${target}"
-        echo "Original production VVs must stay; dest is a new ac* clone VV."
+        echo "Original VVs must stay; dest is a new ac* clone VV."
         raw=$("$ACS" restoreVolumeFromBackupAndAttachToVM backupid="${bid}" volumeid="${vol}" virtualmachineid="${target}")
         echo "$raw"
         jobid=$(python3 -c 'import json,sys; d=json.loads(sys.stdin.read()); print((d.get("restorevolumefrombackupandattachtovmresponse") or {}).get("jobid") or "")' <<<"$raw")
@@ -79,25 +85,25 @@ case "$cmd" in
             echo "--- waiting for job ${jobid} ---"
             wait_job "$jobid"
         fi
-        echo "Array: production vol-26-16-33-1026/1029 and snaps of ${bid} must still exist."
+        echo "Array: original VVs and snaps of ${bid} must still exist (./scripts/trace-vm.sh)."
         echo "Then: $0 list"
         ;;
     create-vm)
         bid=${2:-$(latest_backup)}
-        name=${3:-test-vm-from-backup}
+        name=${3:-vm-from-backup}
         zone="${ACS_ZONE_ID:?set ACS_ZONE_ID}"
-        so="${ACS_SERVICE_OFFERING_ID:-09a69fd0-5d27-4c40-aea5-f16f572bae73}"
-        tmpl="${ACS_TEMPLATE_ID:-60443205-fd02-4e8d-9de7-0d0bd4161f4e}"
+        so="${ACS_SERVICE_OFFERING_ID:?set ACS_SERVICE_OFFERING_ID}"
+        tmpl="${ACS_TEMPLATE_ID:?set ACS_TEMPLATE_ID}"
         echo "createVMFromBackup backup=${bid} name=${name} startvm=false (do not promote original)"
         raw=$("$ACS" createVMFromBackup backupid="${bid}" zoneid="${zone}" name="${name}" displayname="${name}" \
-            serviceofferingid="${so}" templateid="${tmpl}" projectid="${PROJ}" startvm=false)
+            serviceofferingid="${so}" templateid="${tmpl}" $(acs_project_args) startvm=false)
         echo "$raw"
         jobid=$(python3 -c 'import json,sys; d=json.loads(sys.stdin.read()); r=d.get("createvmfrombackupresponse") or d.get("deployvirtualmachineresponse") or {}; print(r.get("jobid") or "")' <<<"$raw")
         if [[ -n "$jobid" ]]; then
             echo "--- waiting for job ${jobid} ---"
             wait_job "$jobid"
         fi
-        echo "Original test-vm must remain Stopped; production VVs unchanged."
+        echo "Original VM must remain Stopped; production VVs unchanged."
         ;;
     job)
         : "${2:?job id}"

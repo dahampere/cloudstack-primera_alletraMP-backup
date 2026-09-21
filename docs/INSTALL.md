@@ -1,139 +1,152 @@
-# Install Alletra Virtual Copy backups for Apache CloudStack 4.22.1.1
+# Install Alletra Virtual Copy backups (and required ACS overlays)
 
-**Requires:** the [`cloudstack-primera_alletraMP-iscsi`](https://github.com/dahampere/cloudstack-primera_alletraMP-iscsi) module (primary storage provider + iSCSI overlay).
+**Pin:** Apache CloudStack **4.22.1.1** packages (not “any 4.22”). **Debian/Ubuntu** management nodes (the artifact is a `.deb` sidecar JAR). There is no RPM and no KVM package.
 
-This repository provides the **`alletramp`** `BackupProvider` (Stage A: on-array HPE Alletra Storage MP / Primera Virtual Copy consistency-group snapshots). It is **not** NAS, not DR, not Veeam, and not for Nimble OS (Alletra 5000/6000).
+**Requires:** [`cloudstack-primera_alletraMP-iscsi`](https://github.com/dahampere/cloudstack-primera_alletraMP-iscsi) already installed (KVM iSCSI overlay + Provider = Primera or AlletraMP). Guests to protect must already have disks on that primary.
 
-Management nodes only. No KVM package.
+HPE Primera / 3PAR / Alletra Storage MP / Alletra 9000 over **WSAPI v1**. This is **not** NAS, not DR, not Veeam, and **not** Nimble Alletra 5k/6k.
 
-**Install:** From GitHub Release (recommended) or build from source.
+Provider name **`alletramp`**. Offering external id **`alletra-virtual-copy`**. ACS allows **one** `BackupProvider` per zone.
 
-## From a GitHub Release (easiest)
+Do **not** rewrite `cloudstack-*.jar` with Python `zipfile`. Overlays use `jar uf` only. Do **not** fold this JAR into the storage plugin.
 
-Download the release assets (`cloudstack-plugin-backup-alletra_*.deb` and the overlay directory).
+## 0. Get the packages
 
-On **each management node**, one at a time:
-
-```bash
-sudo apt-get install ./cloudstack-plugin-backup-alletra_*.deb
-sudo systemctl restart cloudstack-management
-# wait until this node is healthy on the VIP, then the next node
-```
-
-Then apply the management overlay:
+Build on a **workstation** (not on a management node):
 
 ```bash
-sudo bash overlay/4.22.1.1/install-overlay.sh
+git clone https://github.com/dahampere/cloudstack-primera_alletraMP-backup.git
+cd cloudstack-primera_alletraMP-backup
+# sibling ACS 4.22.1.1 + JDK 11 — see docs/BUILD.md
+make dist
+# dist/*.deb and dist/*.jar
 ```
 
-Run the unit checks first:
+Copy the deb **and** the `overlay/4.22.1.1/` directory onto each management node. `apt-get install ./file.deb` needs the file present on that machine.
 
-```bash
-make overlay-test
-```
+When a `v*` tag exists, prefer that GitHub Release over compiling on the cluster. Actions artifacts expire and usually need a GitHub login.
 
-## From this git tree
+## 1. What this does
 
-```bash
-# sibling ACS 4.22.1.1 tree, JDK 11, Maven
-export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
-make dist    # ACS_DIR=../cloudstack by default
-```
+On take, the plugin reconciles a **non-exported VV-set** (one per VM) from the instance’s Ready ROOT + DATADISK VVs, then `POST /volumesets/<vvset>` `createSnapshot`. That is one crash-consistent Virtual Copy generation. Live I/O stays QEMU → `/dev/mapper/3<wwn>` → per-host VLUN. The set is metadata; **do not export it** (HPE will auto-VLUN members to every host in the set).
 
-Then install the deb + overlay as above.
+| In this package | Not in this package |
+|---|---|
+| Take / list / delete backup | NAS / libvirt dump to NFS |
+| In-place restore (VM **Stopped**, promote onto the same VVs) | Restore while Running |
+| Clone restore (new VVs; extra disk or create-instance-from-backup) | qemu-ga quiesce (`quiescevm` is NAS-only) |
+| ACS native schedule + retention of **array** generations | Off-array Veeam copy (roadmap Stage C) |
+| Mixed NFS+Alletra VM → take **fails** | Multi-provider in one zone |
 
-## Phase 0 – Array Proof (required before production VMs)
+## 2. Array (already done if primary works)
 
-Throwaway **two-disk** Alletra VM with linked writes on both disks, **Running**. Use WSAPI only (`scripts/alletra-wsapi.sh` or `phase0-array-proof.sh`), not ACS backup APIs.
+WSAPI (`https://array/api/v1`, port **443**) from **management** nodes, same credentials as the storage pool `details` (`api_username` / `api_password`). KVM hosts do not need WSAPI.
 
-```bash
-cp config/environment.example config/environment.local
-# fill ALLETRA_* and PHASE0_VV1 / PHASE0_VV2
-./scripts/phase0-array-proof.sh status
-./scripts/phase0-array-proof.sh 1   # create non-exported vvset
-# ... through 8. See [docs/plan.md](docs/plan.md) § Phase 0.
-```
+Snap space comes from the pool’s snap CPG. Exhausting it can fail **guest writes**, not only backups. Size the snap CPG before production schedules.
 
-**Go/no-go:** if CG snap or live membership fails, stop. Record the member-snap name contract.
-VV-set `createSnapshot` `parameters.name` is a **pattern** (`<snapset>-@count@`); a literal name returns WSAPI 137. Use `addToSet` for the snapset you later GET.
+Optional but recommended before production VMs: prove CG snapshot and live membership on a **throwaway two-disk** Alletra VM with [docs/plan.md](plan.md) Phase 0 (`scripts/phase0-array-proof.sh`). VV-set `createSnapshot` `parameters.name` is a **pattern** (`<snapset>-@count@`); a literal name returns WSAPI 137.
 
-Do **not:** `iscsiadm` logout, export the vvset, revert while Running, fill snap CPG, restart `cloudstack-agent`.
+**Never** `iscsiadm` logout of the Alletra/Primera target. One IQN carries many VLUNs. Do not restart `cloudstack-agent` for this plugin.
 
-## 1. Sidecar JAR
+## 3. Management JAR (every control node)
 
-On every management node:
+On **each management node**, one at a time (HAProxy VIP stays up):
 
 ```bash
 sudo apt-get install ./cloudstack-plugin-backup-alletra_4.22.1.1-1_all.deb
 ```
 
-The JAR lands in `/usr/share/cloudstack-management/lib/`.
+The JAR lands in `/usr/share/cloudstack-management/lib/`. Do not restart yet — apply the overlays in the same play.
 
-## 2. Overlays (`jar uf`, rolling)
-
-From `overlay/4.22.1.1/` on **one** MS at a time:
+From git instead of a deb (after `make dist`):
 
 ```bash
-sudo bash install-overlay.sh
-sudo systemctl restart cloudstack-management
+sudo bash scripts/install-ms.sh dist/cloud-plugin-backup-alletra-4.22.1.1.jar
 ```
 
-Wait for the node to be healthy, then the next MS. Do not restart KVM agents.
+## 4. Overlays (required — `jar uf`, rolling)
 
-Without the allow-list overlay, `backup.framework.provider.plugin=alletramp` **will not save**.
+This repo owns two ACS-core class overlays. Without them the zone setting **will not save** and listing FiberChannel backups can go blank.
 
-## 3. Phase 2 — one-disk take / list / delete (throwaway only)
+| File | Role |
+|---|---|
+| `BackupManager.java` | Add `alletramp` to `validateBackupProviderConfig` |
+| `BackupManagerImpl.java` | `VOLUME_INFO_GSON` so `=` in `backed_volumes` is not HTML-escaped |
 
-After Phase 0 go and JAR+overlays on **all** MS nodes:
+The node needs a **JDK** (`javac` + `jar`), not only a JRE. See `overlay/4.22.1.1/README.md`.
+
+From a copy of this tree on **one** management node at a time:
+
+```bash
+# optional, no ACS compile:
+python3 overlay/4.22.1.1/test_provider_allowlist.py
+python3 overlay/4.22.1.1/test_volume_info_json.py
+
+sudo bash overlay/4.22.1.1/install-overlay.sh
+sudo systemctl restart cloudstack-management
+# wait until this node is healthy on the VIP, then the next node
+```
+
+Do **not** restart KVM agents.
+
+After `cloudstack-management` upgrades, reinstall the deb **and** re-apply the overlays (reinstall wipes `jar uf`).
+
+## 5. Zone backup provider
+
+ACS has **one** backup plugin per zone. After this switch, NFS guests in the zone have **no** ACS backup unless they move to Alletra first. Keep the NAS plugin JAR on disk until old NAS `backups` rows are gone or you no longer need to list them.
 
 ```
 backup.framework.enabled=true
 backup.framework.provider.plugin=alletramp
 ```
 
-That is a **zone** switch (ACS allows one BackupProvider). NFS guests have no ACS backup after this unless they move to Alletra. Keep the NAS plugin JAR on disk until old NAS rows are gone.
+Root-admin API keys in `config/environment.local` (copy from `config/environment.example`):
 
 ```bash
-# config/environment.local: ACS_URL, ACS_API_KEY, ACS_SECRET_KEY, ACS_ZONE_ID, ACS_VM_ID
-./scripts/phase2-acs.sh providers    # plugin must list alletramp
+./scripts/acs-api.sh listBackupProviders
+# must include alletramp
+
+./scripts/acs-api.sh listConfigurations name=backup.framework.provider.plugin zoneid=ZONE_UUID
+./scripts/acs-api.sh listConfigurations name=backup.framework.enabled zoneid=ZONE_UUID
+```
+
+Do not set `quiescevm` on takes or schedules (NAS-only; ACS will reject it for `alletramp`).
+
+## 6. Import offering and assign
+
+`createBackup` needs an imported offering. External id is **`alletra-virtual-copy`** (not a display name).
+
+```bash
+cp config/environment.example config/environment.local
+# set ACS_URL, ACS_API_KEY, ACS_SECRET_KEY, ACS_ZONE_ID
+# throwaway Alletra KVM instance uuid → ACS_VM_ID
+
+./scripts/phase2-acs.sh providers
 ./scripts/phase2-acs.sh offerings
-./scripts/phase2-acs.sh import       # externalid=alletra-virtual-copy
-# set ACS_BACKUP_OFFERING_ID from the import uuid
+./scripts/phase2-acs.sh import
+# put ACS_BACKUP_OFFERING_ID (the uuid) into environment.local
 ./scripts/phase2-acs.sh assign
+```
+
+Assign **throwaway** Alletra KVM VMs first. Mixed NFS+Alletra disks must fail the take. Prefer a one-disk VM for the first take.
+
+## 7. Take, list, delete
+
+```bash
 ./scripts/phase2-acs.sh backup
-./scripts/phase2-acs.sh list         # JSON must parse (Gson overlay)
+./scripts/phase2-acs.sh list
 ./scripts/phase2-acs.sh delete <backup-uuid>
 ```
 
-Prefer a **one-disk** throwaway Alletra KVM VM. No restore in Phase 2. Mixed NFS+Alletra VMs must fail the take.
+`listBackups` must return parseable JSON (Gson overlay). `deleteBackup` removes **that generation** on the array (snapset then snap VVs). The VM’s VV-set remains.
 
-## 4. Phase 6 — schedule and retention
+Backup size is snap copy-on-write when WSAPI reports it, else 0. It is never the provisioned TiB of the LUN.
 
-ACS native schedule. Retention calls `deleteBackup`, which must remove **array generations** (snapset then snap VVs). `maxbackups=0` never prunes. Ad-hoc GUI takes are **not** on the schedule and are not pruned.
+## 8. Restore
 
-Do **not** set `quiescevm` (NAS-only; ACS will reject it for `alletramp`).
+**In-place** (`restoreBackup`): VM must be **Stopped**. The plugin promotes every snap in the generation onto the same parent VVs (all-or-nothing). Disk-count mismatch (disk added/removed since the point) cannot restore in place; the point must still be deletable.
 
-```bash
-./scripts/phase6-acs.sh list
-./scripts/phase6-acs.sh create    # HOURLY, maxbackups=2, timezone Australia/Melbourne
-```
-
-After **3** scheduled takes: oldest ACS backup row gone, `GET /volumesets/<old-snapset>` is 102, VM vvset still has the disks.
-
-`willDeleteBackupsOnOfferingRemoval` stays **false** until that is boring.
-
-## 4b. Phase 7 — clone restore (A+)
-
-Not in-place promote. New VVs from snaps. Rolling-replace the sidecar JAR on **cs-control-1/2/3** (overlays already applied). Do not restart KVM agents.
-
-```bash
-# on each MS, one at a time:
-sudo apt-get install ./cloudstack-plugin-backup-alletra_4.22.1.1-1_all.deb
-# or: sudo install -m 0644 dist/cloud-plugin-backup-alletra-4.22.1.1.jar /usr/share/cloudstack-management/lib/
-sudo systemctl restart cloudstack-management
-```
-
-Throwaway **test-vm** only. Prefer restore-volume of the DATADISK onto the same stopped VM (extra disk). `create-vm` builds a new instance and must not promote the original VVs.
+**Clone** (`restoreBackedUpVolume` / create-instance-from-backup): new VVs (`ac…`) via physical copy. Does **not** promote the original VM. Prefer restore-volume of a DATADISK onto a stopped throwaway as an extra disk. Clone VVs are **not** members of the production vvset.
 
 ```bash
 ./scripts/phase7-acs.sh list
@@ -141,32 +154,65 @@ Throwaway **test-vm** only. Prefer restore-volume of the DATADISK onto the same 
 # optional: ./scripts/phase7-acs.sh create-vm   # startvm=false
 ```
 
-After restore-volume: production `vol-26-16-33-1026` / `vol-26-16-33-1029` and the generation snaps still exist; a new `ac*` VV is present; ACS has a Copying→Ready DATADISK. Detach/delete that clone volume when the proof is done.
+Detach/delete clone volumes when the proof is done.
 
-## Trace a VM on the array
+## 9. Schedule and retention
 
-Names are deterministic (`avs` / `as` / `ac` + uuid fragments). Join ACS disks and `backups.external_id` to WSAPI:
+ACS native schedule. Retention calls `deleteBackup`, which must remove **array** generations. `maxbackups=0` never prunes. Ad-hoc GUI takes are **not** on the schedule and are not pruned.
+
+```bash
+# optional: ACS_BACKUP_TZ, ACS_BACKUP_MAX, ACS_BACKUP_MINUTE in environment.local
+./scripts/phase6-acs.sh list
+./scripts/phase6-acs.sh create
+```
+
+After `maxbackups+1` **scheduled** takes: oldest ACS backup row gone, `GET /volumesets/<old-snapset>` is 102 (not found), VM vvset still has the disks.
+
+`willDeleteBackupsOnOfferingRemoval` is **false**. Removing the offering does not wipe array snaps.
+
+## 10. Names on the array
+
+Names are deterministic and ≤ 31 characters (`avs` / `as` / `ac` + uuid fragments). Join ACS disks and `backups.external_id` to WSAPI:
 
 ```bash
 ./scripts/trace-vm.sh                         # ACS_VM_ID
 ./scripts/trace-vm.sh <vm-uuid>
-./scripts/trace-vm.sh --vv vol-26-16-33-1026  # reverse, from a VV
+./scripts/trace-vm.sh --vv <array-vv-name>    # reverse, from a VV
 ```
 
-Clone VVs (`ac…`) are **not** members of the production vvset.
+## 11. Upgrades
 
-## 5. NAS cutover (already in effect on this zone)
+| ACS package upgrade | Restore |
+|---|---|
+| `cloudstack-management` | reinstall `cloudstack-plugin-backup-alletra` **and** re-run `overlay/4.22.1.1/install-overlay.sh` |
+| `cloudstack-common` | no change in this repo (KVM overlay is the iSCSI package) |
 
-- Zone plugin is `alletramp`. NFS guests have **no** ACS backup unless they move to Alletra first.
-- Keep the NAS plugin JAR on disk until old NAS `backups` rows are gone or you no longer need to list them.
-- Old NAS offering `cs-backup-jobs` can stay in the DB; do not assign it to Alletra VMs.
-- Do not switch the zone back to `nas` without a rolling overlay still allowing `alletramp` if you need to return.
+Rolling-restart management only. Do not restart KVM agents. Do not `iscsiadm` logout.
 
 ## Rollback
 
 ```bash
 sudo apt-get remove cloudstack-plugin-backup-alletra
-# restore overlay JARs from *.bak.* or:
+# restore overlay JARs from the newest *.bak.* next to each updated JAR, or:
 sudo apt-get install --reinstall cloudstack-management
 sudo systemctl restart cloudstack-management
 ```
+
+Reinstall of `cloudstack-management` **wipes** the overlays. Switch the zone plugin back to `nas` only if you still have the NAS JAR and still need NFS backups.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Cannot save `backup.framework.provider.plugin=alletramp` | Allow-list overlay missing on **that** node; HAProxy can hit another MS |
+| Backups tab blank / listing fails | Gson overlay (`VOLUME_INFO_GSON`); FiberChannel `=` in `backed_volumes` |
+| Provider `alletramp` missing | JAR in `/usr/share/cloudstack-management/lib/`, management restarted on **that** node |
+| Take fails on mixed disks | All Ready ROOT/DATADISK must be Primera/AlletraMP on the **same** WSAPI URL |
+| Take fails WSAPI 137 | Snap name is a pattern (`-@count@`), not a literal |
+| Attach path unchanged but snap missing | VV-set exported by mistake; do not export the set |
+| In-place restore refused | VM not Stopped; or disk count changed since the point |
+| Clone restore created `ac*` VV, ACS volume missing | Persist failed; plugin deletes the clone VV; see management log |
+| Snap CPG full / guest write errors | Size snap CPG; retention not deleting generations; `maxbackups=0` |
+| `ensure-iscsi-sessions` / logout | Wrong repo — that is the iSCSI overlay; never logout the array target |
+| Scripts / overlay gone after ACS upgrade | Reinstall deb + overlays |
+| `install-overlay.sh` cannot compile | JDK (`javac`/`jar`) on the management node, not only a JRE |

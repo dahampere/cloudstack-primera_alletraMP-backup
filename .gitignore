@@ -1,0 +1,29 @@
+# Full CloudStack checkout — local reference only, do not commit
+upstream/
+
+# Site credentials and filled-in endpoints
+config/environment.local
+config/*.local
+*.pem
+*.key
+
+# Build
+target/
+dist/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS / Python
+.DS_Store
+*.swp
+__pycache__/
+*.pyc

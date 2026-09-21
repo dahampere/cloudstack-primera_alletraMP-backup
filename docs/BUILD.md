@@ -1,6 +1,6 @@
 # Build
 
-Produces a **Debian** sidecar JAR + management overlay for CloudStack **4.22.1.1**. Needs JDK **11**, Maven, `dpkg-deb` (and `fakeroot` if `dpkg-deb` will not run as non-root), and a sibling [Apache CloudStack](https://github.com/apache/cloudstack) tree at tag `4.22.1.1`:
+Produces a **Debian** sidecar for CloudStack **4.22.1.1**. Needs JDK **11**, Maven, `dpkg-deb` (and `fakeroot` if `dpkg-deb` will not run as non-root), and a sibling [Apache CloudStack](https://github.com/apache/cloudstack) tree at tag `4.22.1.1`:
 
 ```bash
 git clone --branch 4.22.1.1 --depth 1 https://github.com/apache/cloudstack.git ../cloudstack
@@ -10,7 +10,7 @@ make dist
 # dist/cloudstack-plugin-backup-alletra_4.22.1.1-1_all.deb
 ```
 
-`ACS_DIR` defaults to `../cloudstack`:
+`ACS_DIR` defaults to `../cloudstack`. Override if the ACS tree lives elsewhere:
 
 ```bash
 make dist ACS_DIR=/path/to/cloudstack
@@ -23,3 +23,7 @@ Overlay unit checks (no ACS compile):
 ```bash
 make overlay-test
 ```
+
+GitHub Actions (`.github/workflows/release.yml`) does the same on `main` and `v*` tags and attaches artifacts to the GitHub Release.
+
+Operators should consume a tagged GitHub Release when one exists, not a compile on a management node. Maintainers: `git tag v4.22.1.1-1 && git push origin v4.22.1.1-1` attaches the deb + JAR.

@@ -13,7 +13,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 ACS="${ROOT}/scripts/acs-api.sh"
 
 : "${ACS_VM_ID:?set ACS_VM_ID}"
-TZ_NAME="${ACS_BACKUP_TZ:-Australia/Melbourne}"
+TZ_NAME="${ACS_BACKUP_TZ:-UTC}"
 MAX="${ACS_BACKUP_MAX:-2}"
 # HOURLY format is MM (minute of the hour)
 MINUTE="${ACS_BACKUP_MINUTE:-00}"

@@ -9,8 +9,8 @@ Name contract (≤31 chars):
 Usage (after load-env.sh):
   python3 scripts/trace_vm.py
   python3 scripts/trace_vm.py VM-UUID
-  python3 scripts/trace_vm.py --vv vol-26-16-33-1026
-  python3 scripts/trace_vm.py --vvset avsb9f3e805c5a7
+  python3 scripts/trace_vm.py --vv <array-vv-name>
+  python3 scripts/trace_vm.py --vvset <vvset-name>
 """
 from __future__ import annotations
 

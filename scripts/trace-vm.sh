@@ -3,8 +3,8 @@
 #
 #   ./scripts/trace-vm.sh
 #   ./scripts/trace-vm.sh VM-UUID
-#   ./scripts/trace-vm.sh --vv vol-26-16-33-1026
-#   ./scripts/trace-vm.sh --vvset avsb9f3e805c5a7
+#   ./scripts/trace-vm.sh --vv <array-vv-name>
+#   ./scripts/trace-vm.sh --vvset <vvset-name>
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 # shellcheck disable=SC1091

@@ -1,4 +1,4 @@
-# Management overlays for cloudstack-primera_alletraMP-backup (ACS 4.22.1.1)
+# Management overlays: alletramp allow-list + NAS listing Gson (ACS 4.22.1.1)
 
 Pin: Apache CloudStack **4.22.1.1**. Package: **`cloudstack-management`**. Not KVM hosts.
 
@@ -18,12 +18,14 @@ python3 overlay/4.22.1.1/test_provider_allowlist.py
 python3 overlay/4.22.1.1/test_volume_info_json.py
 ```
 
+The node needs a **JDK** (`javac` and `jar`), not only a JRE.
+
 ## Install (one control node at a time)
 
-On the node, as root, from a copy of this directory:
+On the node, as root, from a checkout of this repository:
 
 ```bash
-sudo bash install-overlay.sh
+sudo bash overlay/4.22.1.1/install-overlay.sh
 # review, then:
 sudo systemctl restart cloudstack-management
 ```
@@ -39,7 +41,7 @@ sudo apt-get install --reinstall cloudstack-management
 sudo systemctl restart cloudstack-management
 ```
 
-Reinstall **wipes** these overlays. Restore them in the same play as the package upgrade.
+Reinstall **wipes** these overlays. Restore them in the same play as the package upgrade. Reinstall the sidecar deb as well if the upgrade removed it.
 
 ## Out of scope
 

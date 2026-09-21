@@ -1,4 +1,4 @@
-# Packaging (cloudstack-primera_alletraMP-backup)
+# Packaging
 
 | Script | Output |
 |---|---|
@@ -7,4 +7,6 @@
 
 `make dist` runs both. `ACS_DIR` defaults to `../cloudstack` (tag 4.22.1.1). JDK 11.
 
-Inserts `<module>backup/alletra</module>` after `backup/nas` in ACS `plugins/pom.xml`. Does not rewrite the fat JAR.
+Inserts `<module>backup/alletra</module>` after `backup/nas` in ACS `plugins/pom.xml`. Does not rewrite the fat JAR. There is no KVM package.
+
+GitHub Actions (`.github/workflows/release.yml`) does the same on `main` and `v*` tags.
