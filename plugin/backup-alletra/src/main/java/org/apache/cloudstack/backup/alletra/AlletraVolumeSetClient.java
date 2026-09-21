@@ -547,12 +547,13 @@ public class AlletraVolumeSetClient {
     private void deleteSnapsetQuietly(String snapset) {
         try {
             JsonNode set = getSet(snapset);
-            if (set != null) {
-                for (String snap : stringList(set.get("setmembers"))) {
-                    wsapi.delete("/volumes/" + snap);
-                }
-            }
+            List<String> snaps = set == null ? new ArrayList<String>() : stringList(set.get("setmembers"));
+            // Alletra MP: DELETE /volumes/{snap} while the snap is still a
+            // snapset member returns 34 IN_USE. Drop the set first.
             wsapi.delete("/volumesets/" + snapset);
+            for (String snap : snaps) {
+                wsapi.delete("/volumes/" + snap);
+            }
         } catch (RuntimeException e) {
             LOGGER.warn("Cleanup of failed generation {} was incomplete: {}", snapset, e.getMessage());
         }

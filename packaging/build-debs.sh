@@ -52,6 +52,6 @@ chmod 0755 "$MS/DEBIAN/postinst"
 _dpkg_deb "$MS" "$ROOT/dist/cloudstack-plugin-backup-alletra_${VER}_all.deb"
 
 OVERLAY_TGZ="$ROOT/dist/cloudstack-plugin-backup-alletra-overlay_${VER}.tar.gz"
-tar -C "$ROOT/overlay" -czf "$OVERLAY_TGZ" 4.22.1.1
+tar -C "$ROOT/overlay" --exclude='__pycache__' --exclude='*.pyc' -czf "$OVERLAY_TGZ" 4.22.1.1
 
 ls -l "$ROOT/dist"/*.deb "$JAR" "$OVERLAY_TGZ"

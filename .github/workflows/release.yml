@@ -19,6 +19,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "11"
+          cache: maven
 
       - name: Clone Apache CloudStack 4.22.1.1
         run: |

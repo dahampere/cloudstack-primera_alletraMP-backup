@@ -168,7 +168,7 @@ public class AlletraWsapiHttpClient implements AlletraWsapiClient {
         }
     }
 
-    private void login() {
+    private synchronized void login() {
         HttpPost req = new HttpPost(url("/credentials"));
         req.addHeader("Content-Type", "application/json");
         req.addHeader("Accept", "application/json");
@@ -193,7 +193,7 @@ public class AlletraWsapiHttpClient implements AlletraWsapiClient {
         }
     }
 
-    private void refreshSession() {
+    private synchronized void refreshSession() {
         if (sessionKey == null || System.currentTimeMillis() >= keyExpiration) {
             login();
         }
