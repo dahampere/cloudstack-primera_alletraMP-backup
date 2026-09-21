@@ -31,15 +31,17 @@ There is **no KVM package**. Host attach/detach is the iSCSI overlay. Management
 
 ## Releases
 
-There is no GitHub Release until this tree is tagged `v*`. Until then, build on a workstation ([docs/BUILD.md](docs/BUILD.md)) and copy the deb + overlay directory onto the management nodes.
+Current packages: **[v4.22.1.1-1](https://github.com/dahampere/cloudstack-primera_alletraMP-backup/releases/tag/v4.22.1.1-1)** (Apache CloudStack **4.22.1.1**).
 
 | File | Install on |
 |---|---|
 | `cloudstack-plugin-backup-alletra_4.22.1.1-1_all.deb` | every management node |
 | `cloud-plugin-backup-alletra-4.22.1.1.jar` | same as the deb, if you copy the JAR by hand |
-| `overlay/4.22.1.1/` | every management node (allow-list + Gson listing) |
+| `cloudstack-plugin-backup-alletra-overlay_4.22.1.1-1.tar.gz` | every management node (required overlays) |
 
 Without the overlays, `backup.framework.provider.plugin=alletramp` **will not save**, and FiberChannel `=` in `backed_volumes` can blank the Backups tab.
+
+To rebuild from source, see [docs/BUILD.md](docs/BUILD.md). GitHub Actions workflow artifacts expire and are not a substitute for that release.
 
 ## License
 

@@ -14,19 +14,24 @@ Do **not** rewrite `cloudstack-*.jar` with Python `zipfile`. Overlays use `jar u
 
 ## 0. Get the packages
 
-Build on a **workstation** (not on a management node):
+Download **[v4.22.1.1-1](https://github.com/dahampere/cloudstack-primera_alletraMP-backup/releases/tag/v4.22.1.1-1)** (JAR + deb + overlay tarball). Actions artifacts expire and usually need a GitHub login.
+
+```bash
+tar -tzf cloudstack-plugin-backup-alletra-overlay_4.22.1.1-1.tar.gz
+# 4.22.1.1/install-overlay.sh …
+```
+
+Copy the deb **and** the overlay directory onto each management node. `apt-get install ./file.deb` needs the file present on that machine.
+
+To rebuild instead of using that release, on a workstation (not on a management node):
 
 ```bash
 git clone https://github.com/dahampere/cloudstack-primera_alletraMP-backup.git
 cd cloudstack-primera_alletraMP-backup
 # sibling ACS 4.22.1.1 + JDK 11 — see docs/BUILD.md
 make dist
-# dist/*.deb and dist/*.jar
+# dist/*.deb, dist/*.jar, dist/*-overlay_*.tar.gz
 ```
-
-Copy the deb **and** the `overlay/4.22.1.1/` directory onto each management node. `apt-get install ./file.deb` needs the file present on that machine.
-
-When a `v*` tag exists, prefer that GitHub Release over compiling on the cluster. Actions artifacts expire and usually need a GitHub login.
 
 ## 1. What this does
 

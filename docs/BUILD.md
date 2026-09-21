@@ -8,6 +8,7 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 make dist
 # dist/cloud-plugin-backup-alletra-4.22.1.1.jar
 # dist/cloudstack-plugin-backup-alletra_4.22.1.1-1_all.deb
+# dist/cloudstack-plugin-backup-alletra-overlay_4.22.1.1-1.tar.gz
 ```
 
 `ACS_DIR` defaults to `../cloudstack`. Override if the ACS tree lives elsewhere:
