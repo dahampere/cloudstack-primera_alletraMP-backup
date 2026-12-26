@@ -30,4 +30,4 @@ make overlay-test
 
 GitHub Actions (`.github/workflows/release.yml`) does the same on `main` and `v*` tags and attaches artifacts to the GitHub Release.
 
-Operators should consume a tagged GitHub Release when one exists, not a compile on a management node. Maintainers: `git tag v4.22.2.0 && git push origin v4.22.2.0` attaches the deb + JAR.
+Operators should download the prebuilt deb from [`dist/`](../dist/) on `main` (README), not compile on a management node. After `make dist`, commit the updated `dist/*.deb` and `dist/*.jar`. A tagged GitHub Release may also attach those files.

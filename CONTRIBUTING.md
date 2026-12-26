@@ -5,7 +5,7 @@ This repo is a sidecar on Apache CloudStack **4.22.2.0**, not a CloudStack fork.
 - Pin stays `4.22.2.0` unless you are deliberately retargeting a new ACS release. Keep `overlay/4.22.1.1/` for the previous pin.
 - `VERSION` and `ACS_REF` are both `4.22.2.0` for this pin.
 - Do not vendor the CloudStack tree. Clone it as a sibling to build (`docs/BUILD.md`).
-- Do not commit `config/environment.local`, API keys, array passwords, site inventory, or `dist/` binaries.
+- Do not commit `config/environment.local`, API keys, array passwords, or site inventory. Commit the packaged `dist/*.deb` and `dist/*.jar` so operators can download them. Do not commit `dist/stage/` or `dist/overlay-classes/`.
 - Do not fold this JAR into [`cloudstack-primera_alletraMP-iscsi`](https://github.com/dahampere/cloudstack-primera_alletraMP-iscsi). Volume create/attach stays there.
 - The AlletraMP/Primera storage adapter is not this repo. Do not add a second WSAPI client for attach.
 - Overlays are `jar uf` only. Never rewrite `cloudstack-*.jar` with Python `zipfile`. Apply the overlay that matches the management-node ACS version. The management deb ships prebuilt overlay classes and injects them in `postinst`.

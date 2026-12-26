@@ -14,11 +14,22 @@ Do **not** rewrite `cloudstack-*.jar` with Python `zipfile`. Overlays use `jar u
 
 ## 0. Get the package
 
-Until a **v4.22.2.0** GitHub Release exists, rebuild with `make dist` (below). The current published release is still [v4.22.1.1-1](https://github.com/dahampere/cloudstack-primera_alletraMP-backup/releases/tag/v4.22.1.1-1). Do not install that overlay on a 4.22.2.0 node. When v4.22.2.0 is published, download `cloudstack-plugin-backup-alletra_4.22.2.0_all.deb` (plus the JAR if you install from git). Actions artifacts expire and usually need a GitHub login.
+Download the prebuilt deb from `main`:
 
-Copy the deb onto each management node. `apt-get install ./file.deb` needs the file present on that machine.
+- [cloudstack-plugin-backup-alletra_4.22.2.0_all.deb](https://raw.githubusercontent.com/dahampere/cloudstack-primera_alletraMP-backup/main/dist/cloudstack-plugin-backup-alletra_4.22.2.0_all.deb)
 
-To rebuild instead of using that release, on a workstation (not on a management node):
+```bash
+curl -fL -o cloudstack-plugin-backup-alletra_4.22.2.0_all.deb \
+  https://raw.githubusercontent.com/dahampere/cloudstack-primera_alletraMP-backup/main/dist/cloudstack-plugin-backup-alletra_4.22.2.0_all.deb
+```
+
+Copy the deb onto each management node. `apt-get install ./file.deb` needs the file present on that machine. Step-by-step deb install is also on the [README](../README.md).
+
+The current GitHub Release is still [v4.22.1.1-1](https://github.com/dahampere/cloudstack-primera_alletraMP-backup/releases/tag/v4.22.1.1-1). Do not install that overlay on a 4.22.2.0 node.
+
+If you already installed an older backup deb (JAR only) and applied overlays by hand, install this deb on each management node and rolling-restart. Do not unpack an overlay tarball.
+
+To rebuild on a workstation (not on a management node):
 
 ```bash
 git clone https://github.com/dahampere/cloudstack-primera_alletraMP-backup.git

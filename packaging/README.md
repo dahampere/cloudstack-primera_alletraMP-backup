@@ -11,4 +11,6 @@
 
 Inserts `<module>backup/alletra</module>` after `backup/nas` in ACS `plugins/pom.xml`. Does not rewrite the fat JAR. There is no KVM package. Overlay sources remain in `overlay/` for git installs (`scripts/install-ms.sh` + `overlay/4.22.2.0/install-overlay.sh`).
 
+Commit `dist/*.deb` and `dist/*.jar` after `make dist`. Do not commit `dist/stage/` or `dist/overlay-classes/`.
+
 GitHub Actions (`.github/workflows/release.yml`) does the same on `main` and `v*` tags.
