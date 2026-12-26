@@ -22,7 +22,17 @@ if [[ ! -d "$LIB" ]]; then
     echo "not a CloudStack management node ($LIB missing)" >&2
     exit 1
 fi
-install -m 0644 -o root -g root "$JAR" "$LIB/$(basename "$JAR")"
-echo "installed $LIB/$(basename "$JAR")"
+KEEP=$(basename "$JAR")
+shopt -s nullglob
+for old in "$LIB"/cloud-plugin-backup-alletra-*.jar; do
+    base=$(basename "$old")
+    [[ "$base" == "$KEEP" ]] && continue
+    bakdir=/var/backups/cloudstack-plugin-backup-alletra
+    mkdir -p "$bakdir"
+    mv "$old" "$bakdir/${base}.superseded.$(date +%Y%m%d%H%M%S)"
+    echo "moved superseded $old out of $LIB"
+done
+install -m 0644 -o root -g root "$JAR" "$LIB/$KEEP"
+echo "installed $LIB/$KEEP"
 echo "also apply overlay/${ACS_REF}/install-overlay.sh (alletramp allow-list + VOLUME_INFO_GSON)"
 echo "then: systemctl restart cloudstack-management  (one node at a time; not KVM agents)"

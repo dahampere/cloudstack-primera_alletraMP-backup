@@ -1,6 +1,6 @@
 # Roadmap — Alletra backups for Apache CloudStack
 
-Operators: [INSTALL.md](INSTALL.md). This file is the product map (what shipped, what is later).
+Operators: [INSTALL.md](INSTALL.md). This file is the product map (what shipped, what is later). The management deb installs the sidecar JAR and applies the two ACS-core overlays; git installs still run `install-overlay.sh`.
 
 Sidecar `BackupProvider` **`alletramp`** for ACS **4.22.2.0**. Volume create/attach stays in [`cloudstack-primera_alletraMP-iscsi`](https://github.com/dahampere/cloudstack-primera_alletraMP-iscsi). Do not fold this JAR into that one.
 

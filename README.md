@@ -16,7 +16,7 @@ This is **not** NAS, **not** Nimble (Alletra 5000/6000), and **not** off-site ba
 | Service Offerings → Backup Offerings | Imported offering `alletra-virtual-copy` |
 | Infrastructure → Backup Repositories | Empty for this plugin. That page is NAS NFS/CIFS/Ceph only. |
 
-If Storage → Backups is blank after a take, the Gson overlay is missing on that management node.
+If Storage → Backups is blank after a take, the Gson overlay is missing on that management node. The management deb applies that overlay; a JAR-only copy does not.
 
 ## On-array method
 
@@ -26,14 +26,14 @@ Crash-consistent Virtual Copy, restore in CloudStack (promote or clone). Generat
 
 | Piece | Install on | Artifact |
 |---|---|---|
-| Backup provider JAR | every management node | `cloudstack-plugin-backup-alletra_4.22.2.0-1_all.deb` or the `.jar` |
-| ACS-core overlays (required) | every management node | `overlay/4.22.2.0/` (`jar uf`, rolling restart) |
+| Backup provider JAR + required ACS-core overlays | every management node | `cloudstack-plugin-backup-alletra_4.22.2.0_all.deb` |
+| Same, from git | every management node | the `.jar` plus `overlay/4.22.2.0/install-overlay.sh` |
 
 No KVM package. Host attach stays in the iSCSI overlay.
 
 CloudStack **4.22.1.1** packages remain on tag [v4.22.1.1-1](https://github.com/dahampere/cloudstack-primera_alletraMP-backup/releases/tag/v4.22.1.1-1). Use `overlay/4.22.1.1/` only on that pin.
 
-Until a **v4.22.2.0-1** GitHub Release exists, rebuild with [docs/BUILD.md](docs/BUILD.md). Actions artifacts expire.
+Until a **v4.22.2.0** GitHub Release exists, rebuild with [docs/BUILD.md](docs/BUILD.md). Actions artifacts expire.
 
 ## License
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Phase 2 — one-disk take / list / delete through ACS (throwaway Alletra VM).
-# Requires sidecar JAR + both overlays on every MS, then zone plugin=alletramp.
+# Requires the backup deb (sidecar JAR + overlays) on every MS, then zone plugin=alletramp.
 #
 # Usage:
 #   ./scripts/phase2-acs.sh providers

@@ -2,7 +2,7 @@
 
 Pin: Apache CloudStack **4.22.2.0**. Package: **`cloudstack-management`**. Not KVM hosts.
 
-This repo owns two ACS-core overlays. Apply with `jar uf` and a rolling MS restart. Never rewrite the fat JAR with Python `zipfile`.
+This repo owns two ACS-core overlays. The management deb applies them with `jar uf`. Git installs use `install-overlay.sh`. Rolling MS restart. Never rewrite the fat JAR with Python `zipfile`.
 
 | File | Role |
 |---|---|
@@ -18,13 +18,15 @@ python3 overlay/4.22.2.0/test_provider_allowlist.py
 python3 overlay/4.22.2.0/test_volume_info_json.py
 ```
 
-The node needs a **JDK** (`javac` and `jar`), not only a JRE.
+Deb install: the node needs a **JDK** (`jar`), not only a JRE. Overlay classes are compiled at package build. Git `install-overlay.sh` still needs `javac` and `jar`.
 
 Use `overlay/4.22.1.1/` only on CloudStack **4.22.1.1**. Overlay sources are pin-specific: a 4.22.1.1 `BackupManagerImpl` must not be injected into 4.22.2.0.
 
 ## Install (one control node at a time)
 
-On the node, as root, from a checkout of this repository:
+Preferred: `sudo apt-get install ./cloudstack-plugin-backup-alletra_4.22.2.0_all.deb` (JAR + overlays). See [docs/INSTALL.md](../../docs/INSTALL.md).
+
+From a checkout of this repository:
 
 ```bash
 sudo bash overlay/4.22.2.0/install-overlay.sh
@@ -43,7 +45,7 @@ sudo apt-get install --reinstall cloudstack-management
 sudo systemctl restart cloudstack-management
 ```
 
-Reinstall **wipes** these overlays. Restore them in the same play as the package upgrade. Reinstall the sidecar deb as well if the upgrade removed it.
+Reinstall **wipes** these overlays. If `cloudstack-plugin-backup-alletra` is configured, its dpkg trigger re-applies them. Git installs must re-run `install-overlay.sh`. Reinstall the sidecar deb as well if the upgrade removed it.
 
 ## Out of scope
 
