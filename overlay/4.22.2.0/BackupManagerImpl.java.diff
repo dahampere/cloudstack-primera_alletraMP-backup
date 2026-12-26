@@ -1,0 +1,38 @@
+--- BackupManagerImpl.java.orig	2026-12-27 08:58:14.680462889 +1100
++++ BackupManagerImpl.java	2026-12-27 08:58:20.696990532 +1100
+@@ -252,6 +252,13 @@
+     private static Map<String, BackupProvider> backupProvidersMap = new HashMap<>();
+     private List<BackupProvider> backupProviders;
+ 
++    /**
++     * Nested JSON for backup volume metadata ({@code backed_volumes} / API {@code volumes}).
++     * Default Gson HTML-escapes {@code =} to {@code \u003d}; ACS then unescapes that into
++     * illegal {@code \=} on the wire (Primera FiberChannel paths). Same pattern as VM_SETTINGS.
++     */
++    private static final Gson VOLUME_INFO_GSON = new GsonBuilder().disableHtmlEscaping().create();
++
+     public AsyncJobDispatcher getAsyncJobDispatcher() {
+         return asyncJobDispatcher;
+     }
+@@ -432,7 +439,7 @@
+                 vol.getDeviceId(), diskOffering.getUuid(), vol.getMinIops(), vol.getMaxIops());
+             list.add(volumeInfo);
+         }
+-        return new Gson().toJson(list.toArray(), Backup.VolumeInfo[].class);
++        return VOLUME_INFO_GSON.toJson(list.toArray(), Backup.VolumeInfo[].class);
+     }
+ 
+     @Override
+@@ -2324,10 +2331,10 @@
+         String backedUpVolumes = "";
+         if (Objects.isNull(backup.getBackedUpVolumes())) {
+             if (vm != null) {
+-                backedUpVolumes = new Gson().toJson(vm.getBackupVolumeList().toArray(), Backup.VolumeInfo[].class);
++                backedUpVolumes = VOLUME_INFO_GSON.toJson(vm.getBackupVolumeList().toArray(), Backup.VolumeInfo[].class);
+             }
+         } else {
+-            backedUpVolumes = new Gson().toJson(backup.getBackedUpVolumes().toArray(), Backup.VolumeInfo[].class);
++            backedUpVolumes = VOLUME_INFO_GSON.toJson(backup.getBackedUpVolumes().toArray(), Backup.VolumeInfo[].class);
+         }
+         response.setVolumes(backedUpVolumes);
+         response.setBackupOfferingId(offering.getUuid());

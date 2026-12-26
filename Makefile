@@ -1,5 +1,5 @@
-# Build cloudstack-primera_alletraMP-backup (Alletra Virtual Copy BackupProvider) against ACS 4.22.1.1
-ACS_REF ?= 4.22.1.1
+# Build cloudstack-primera_alletraMP-backup (Alletra Virtual Copy BackupProvider) against ACS 4.22.2.0
+ACS_REF ?= 4.22.2.0
 ACS_DIR ?= $(CURDIR)/../cloudstack
 export ACS_REF ACS_DIR
 
@@ -16,8 +16,8 @@ debs: plugin
 dist: debs
 
 overlay-test:
-	python3 overlay/4.22.1.1/test_volume_info_json.py
-	python3 overlay/4.22.1.1/test_provider_allowlist.py
+	python3 overlay/$(ACS_REF)/test_volume_info_json.py
+	python3 overlay/$(ACS_REF)/test_provider_allowlist.py
 
 clean:
 	rm -rf dist

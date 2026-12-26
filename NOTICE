@@ -5,8 +5,8 @@ This product includes software developed at The Apache Software Foundation
 (https://www.apache.org/).
 
 The sidecar in plugin/backup-alletra/ is a BackupProvider for
-Apache CloudStack 4.22.1.1. Overlay sources under overlay/4.22.1.1/
-are derived from Apache CloudStack 4.22.1.1
+Apache CloudStack 4.22.2.0. Overlay sources under overlay/4.22.2.0/
+and overlay/4.22.1.1/ are derived from the matching Apache CloudStack
 org.apache.cloudstack.backup.BackupManager and BackupManagerImpl.
 
 Apache CloudStack is licensed under the Apache License, Version 2.0.

@@ -7,7 +7,7 @@ if [[ $(id -u) -ne 0 ]]; then
     exit 1
 fi
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-ACS_REF="${ACS_REF:-4.22.1.1}"
+ACS_REF="${ACS_REF:-4.22.2.0}"
 JAR="${1:-}"
 if [[ -z "$JAR" ]]; then
     JAR="$ROOT/dist/cloud-plugin-backup-alletra-${ACS_REF}.jar"
@@ -24,5 +24,5 @@ if [[ ! -d "$LIB" ]]; then
 fi
 install -m 0644 -o root -g root "$JAR" "$LIB/$(basename "$JAR")"
 echo "installed $LIB/$(basename "$JAR")"
-echo "also apply overlay/4.22.1.1/install-overlay.sh (alletramp allow-list + VOLUME_INFO_GSON)"
+echo "also apply overlay/${ACS_REF}/install-overlay.sh (alletramp allow-list + VOLUME_INFO_GSON)"
 echo "then: systemctl restart cloudstack-management  (one node at a time; not KVM agents)"

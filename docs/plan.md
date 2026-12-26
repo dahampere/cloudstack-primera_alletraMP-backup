@@ -2,7 +2,7 @@
 
 Operators: [INSTALL.md](INSTALL.md). This file is the product map (what shipped, what is later).
 
-Sidecar `BackupProvider` **`alletramp`** for ACS **4.22.1.1**. Volume create/attach stays in [`cloudstack-primera_alletraMP-iscsi`](https://github.com/dahampere/cloudstack-primera_alletraMP-iscsi). Do not fold this JAR into that one.
+Sidecar `BackupProvider` **`alletramp`** for ACS **4.22.2.0**. Volume create/attach stays in [`cloudstack-primera_alletraMP-iscsi`](https://github.com/dahampere/cloudstack-primera_alletraMP-iscsi). Do not fold this JAR into that one.
 
 | Stage | Status | What |
 |---|---|---|
