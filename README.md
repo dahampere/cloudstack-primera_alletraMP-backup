@@ -10,7 +10,7 @@ This is **not** NAS, **not** Nimble (Alletra 5000/6000), and **not** off-site ba
 
 ## Download the deb
 
-Prebuilt package on `main`:
+Prebuilt package on GitHub Release [v4.22.2.0](https://github.com/dahampere/cloudstack-primera_alletraMP-backup/releases/tag/v4.22.2.0) and on `main`:
 
 | File | Direct download |
 |---|---|

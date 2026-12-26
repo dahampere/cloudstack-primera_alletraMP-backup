@@ -25,7 +25,7 @@ curl -fL -o cloudstack-plugin-backup-alletra_4.22.2.0_all.deb \
 
 Copy the deb onto each management node. `apt-get install ./file.deb` needs the file present on that machine. Step-by-step deb install is also on the [README](../README.md).
 
-The current GitHub Release is still [v4.22.1.1-1](https://github.com/dahampere/cloudstack-primera_alletraMP-backup/releases/tag/v4.22.1.1-1). Do not install that overlay on a 4.22.2.0 node.
+Download the 4.22.2.0 package from GitHub Release [v4.22.2.0](https://github.com/dahampere/cloudstack-primera_alletraMP-backup/releases/tag/v4.22.2.0), or from `dist/` on `main`. CloudStack **4.22.1.1** packages remain on tag [v4.22.1.1-1](https://github.com/dahampere/cloudstack-primera_alletraMP-backup/releases/tag/v4.22.1.1-1). Do not install that overlay on a 4.22.2.0 node.
 
 If you already installed an older backup deb (JAR only) and applied overlays by hand, install this deb on each management node and rolling-restart. Do not unpack an overlay tarball.
 
